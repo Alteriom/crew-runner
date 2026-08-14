@@ -2,6 +2,14 @@ version: 2
 updates:
   # Python dependencies
   - package-ecosystem: "pip"
+    # Collapse routine updates into one PR per ecosystem; majors stay
+    # individual so they can be reviewed on their own merits.
+    groups:
+      pip-minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
     directory: "/"
     schedule:
       interval: "weekly"
@@ -18,6 +26,14 @@ updates:
 
   # GitHub Actions
   - package-ecosystem: "github-actions"
+    # Collapse routine updates into one PR per ecosystem; majors stay
+    # individual so they can be reviewed on their own merits.
+    groups:
+      github-actions-minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
     directory: "/"
     schedule:
       interval: "weekly"
